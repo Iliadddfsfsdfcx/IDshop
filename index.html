@@ -195,7 +195,7 @@
     .add-to-cart:hover { background: #8f4a22; }
 
     /* ============================================================
-       МОДАЛЬНОЕ ОКНО ТОВАРА (НОВОЕ)
+       МОДАЛЬНОЕ ОКНО ТОВАРА
     ============================================================ */
     .product-modal-overlay {
       position: fixed;
@@ -507,22 +507,6 @@
     .checkout-btn:hover:not(:disabled) { background: #333; }
     .checkout-btn:disabled { opacity: 0.6; cursor: not-allowed; }
 
-    .test-payment-btn {
-      width: 100%;
-      background: #b15f2c;
-      color: #fff;
-      padding: 10px;
-      border-radius: 40px;
-      font-weight: 500;
-      margin-top: 8px;
-      font-size: 0.9rem;
-      transition: 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-    .test-payment-btn:hover:not(:disabled) { background: #8f4a22; }
-    .test-payment-btn:disabled { opacity: 0.6; cursor: not-allowed; }
-
     @media (max-width: 600px) {
       .hero h1 { font-size: 1.8rem; }
       .header-phone { display: none; }
@@ -668,7 +652,6 @@
     </div>
     <div id="paymentStatus" class="payment-status"></div>
     <button id="checkoutBtn" class="checkout-btn">Оформить заказ</button>
-    <button id="testPaymentBtn" class="test-payment-btn">💳 Тестовая оплата (ЮKassa)</button>
   </div>
 </div>
 
@@ -700,7 +683,7 @@
 
 <script>
 // ============================================================
-// ДАННЫЕ ТОВАРОВ (ДОБАВЛЕНЫ ХАРАКТЕРИСТИКИ И ФОТОГРАФИИ)
+// ДАННЫЕ ТОВАРОВ (С ХАРАКТЕРИСТИКАМИ И ФОТО)
 // ============================================================
 const products = [
   { 
@@ -1289,14 +1272,12 @@ function renderCatalog(filter = 'all') {
   // Клик по карточке → открываем модалку
   document.querySelectorAll('.product-card').forEach(card => {
     card.addEventListener('click', function(e) {
-      // Если кликнули по кнопке "В корзину" — не открываем модалку
       if (e.target.classList.contains('add-to-cart')) return;
       const id = parseInt(this.dataset.id);
       openProductModal(id);
     });
   });
 
-  // Кнопки "В корзину"
   document.querySelectorAll('.add-to-cart').forEach(btn => {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
@@ -1327,7 +1308,7 @@ function filterProducts(category) {
 }
 
 // ============================================================
-// МОДАЛЬНОЕ ОКНО ТОВАРА (ГЛАВНЫЙ ФУНКЦИОНАЛ)
+// МОДАЛЬНОЕ ОКНО ТОВАРА
 // ============================================================
 let currentModalProduct = null;
 let currentModalImageIndex = 0;
@@ -1398,10 +1379,8 @@ function changeModalImage(direction) {
 
 function addToCartFromModal(productId) {
   addToCart(productId);
-  // Не закрываем модалку, чтобы можно было продолжить просмотр
 }
 
-// Закрытие модалки
 document.getElementById('closeModal').addEventListener('click', closeProductModal);
 document.getElementById('productModal').addEventListener('click', function(e) {
   if (e.target === this) closeProductModal();
@@ -1478,6 +1457,15 @@ function showNotification(message) {
   }, 2500);
 }
 
+const styleEl = document.createElement('style');
+styleEl.textContent = `
+  @keyframes slideIn {
+    from { transform: translateX(100%); opacity: 0; }
+    to { transform: translateX(0); opacity: 1; }
+  }
+`;
+document.head.appendChild(styleEl);
+
 // ============================================================
 // КОРЗИНА (открытие/закрытие)
 // ============================================================
@@ -1492,9 +1480,9 @@ document.getElementById('cartOverlay').addEventListener('click', function(e) {
 });
 
 // ============================================================
-// ОФОРМЛЕНИЕ ЗАКАЗА
+// ОФОРМЛЕНИЕ ЗАКАЗА (БЕЗ API)
 // ============================================================
-document.getElementById('checkoutBtn').addEventListener('click', async function() {
+document.getElementById('checkoutBtn').addEventListener('click', function() {
   if (cart.length === 0) {
     showNotification('⚠️ Корзина пуста! Добавьте товары.');
     return;
@@ -1512,138 +1500,29 @@ document.getElementById('checkoutBtn').addEventListener('click', async function(
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const statusEl = document.getElementById('paymentStatus');
   
-  try {
-    this.disabled = true;
-    this.textContent = '⏳ Обработка...';
-    statusEl.className = 'payment-status loading';
-    statusEl.textContent = '⏳ Отправка заказа...';
-    
-    const response = await fetch('/api/create-payment', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        amount: total,
-        items: cart,
-        customer: { name, phone, telegram }
-      })
-    });
-    
-    const data = await response.json();
-    
-    if (data.success) {
-      statusEl.className = 'payment-status success';
-      statusEl.innerHTML = `
-        ✅ Заказ успешно оформлен!<br><br>
-        📋 Номер заказа: #${data.orderId || '00000000'}<br>
-        💰 Сумма: ${total.toLocaleString()} ₽<br><br>
-        📩 Вам напишет менеджер в Telegram:<br>
-        <strong><a href="https://t.me/BiFrOl123" target="_blank" style="color:#b15f2c;">@BiFrOl123</a></strong>
-      `;
-      cart = [];
-      updateCartUI();
-      setTimeout(() => {
-        document.getElementById('cartOverlay').classList.remove('active');
-        statusEl.className = 'payment-status';
-        statusEl.innerHTML = '';
-        showNotification('🎉 Заказ оформлен! Менеджер @BiFrOl123 свяжется с вами!');
-      }, 5000);
-    } else {
-      statusEl.className = 'payment-status error';
-      statusEl.innerHTML = `
-        ❌ Ошибка оформления заказа<br><br>
-        Пожалуйста, свяжитесь с менеджером:<br>
-        <strong><a href="https://t.me/BiFrOl123" target="_blank" style="color:#b15f2c;">@BiFrOl123</a></strong>
-      `;
-    }
-  } catch (error) {
-    statusEl.className = 'payment-status error';
-    statusEl.innerHTML = `
-      ❌ Ошибка соединения с сервером<br><br>
-      Пожалуйста, свяжитесь с менеджером:<br>
-      <strong><a href="https://t.me/BiFrOl123" target="_blank" style="color:#b15f2c;">@BiFrOl123</a></strong>
-    `;
-    console.error('Ошибка:', error);
-  } finally {
-    this.disabled = false;
-    this.textContent = 'Оформить заказ';
-  }
-});
-
-// ============================================================
-// ТЕСТОВАЯ ОПЛАТА
-// ============================================================
-document.getElementById('testPaymentBtn').addEventListener('click', async function() {
-  if (cart.length === 0) {
-    showNotification('⚠️ Корзина пуста! Добавьте товары.');
-    return;
-  }
+  // Показываем сообщение об успехе без запроса к серверу
+  statusEl.className = 'payment-status success';
+  statusEl.innerHTML = `
+    ✅ Заказ успешно оформлен!<br><br>
+    📋 Сумма: ${total.toLocaleString()} ₽<br>
+    👤 ${name}<br>
+    📞 ${phone}<br>
+    ✈️ ${telegram}<br><br>
+    📩 Вам напишет менеджер в Telegram:<br>
+    <strong><a href="https://t.me/BiFrOl123" target="_blank" style="color:#b15f2c;">@BiFrOl123</a></strong>
+  `;
   
-  const name = document.getElementById('customerName')?.value || 'Не указан';
-  const phone = document.getElementById('customerPhone')?.value || 'Не указан';
-  const telegram = document.getElementById('customerTelegram')?.value || 'Не указан';
+  // Очищаем корзину
+  cart = [];
+  updateCartUI();
   
-  if (name === 'Не указан' || phone === 'Не указан' || telegram === 'Не указан') {
-    showNotification('⚠️ Пожалуйста, заполните все поля!');
-    return;
-  }
-  
-  const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
-  const statusEl = document.getElementById('paymentStatus');
-  
-  try {
-    this.disabled = true;
-    this.textContent = '⏳ Обработка...';
-    statusEl.className = 'payment-status loading';
-    statusEl.textContent = '⏳ Подготовка тестового платежа...';
-    
-    const response = await fetch('/api/create-payment', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        amount: total,
-        items: cart,
-        customer: { name, phone, telegram }
-      })
-    });
-    
-    const data = await response.json();
-    
-    if (data.success) {
-      statusEl.className = 'payment-status success';
-      statusEl.innerHTML = `
-        ✅ Тестовый заказ оформлен!<br><br>
-        📋 Номер заказа: #${data.orderId || '00000000'}<br>
-        💰 Сумма: ${total.toLocaleString()} ₽<br><br>
-        📩 Вам напишет менеджер в Telegram:<br>
-        <strong><a href="https://t.me/BiFrOl123" target="_blank" style="color:#b15f2c;">@BiFrOl123</a></strong>
-      `;
-      cart = [];
-      updateCartUI();
-      setTimeout(() => {
-        document.getElementById('cartOverlay').classList.remove('active');
-        statusEl.className = 'payment-status';
-        statusEl.innerHTML = '';
-        showNotification('🎉 Тестовый заказ оформлен! Менеджер @BiFrOl123 свяжется с вами!');
-      }, 5000);
-    } else {
-      statusEl.className = 'payment-status error';
-      statusEl.innerHTML = `
-        ❌ Ошибка тестового заказа<br><br>
-        Пожалуйста, свяжитесь с менеджером:<br>
-        <strong><a href="https://t.me/BiFrOl123" target="_blank" style="color:#b15f2c;">@BiFrOl123</a></strong>
-      `;
-    }
-  } catch (error) {
-    statusEl.className = 'payment-status error';
-    statusEl.innerHTML = `
-      ❌ Ошибка соединения с сервером<br><br>
-      Пожалуйста, свяжитесь с менеджером:<br>
-      <strong><a href="https://t.me/BiFrOl123" target="_blank" style="color:#b15f2c;">@BiFrOl123</a></strong>
-    `;
-  } finally {
-    this.disabled = false;
-    this.textContent = '💳 Тестовая оплата (ЮKassa)';
-  }
+  // Автоматически закрываем через 5 секунд
+  setTimeout(() => {
+    document.getElementById('cartOverlay').classList.remove('active');
+    statusEl.className = 'payment-status';
+    statusEl.innerHTML = '';
+    showNotification('🎉 Заказ оформлен! Менеджер @BiFrOl123 свяжется с вами!');
+  }, 7000);
 });
 
 // ============================================================
@@ -1664,18 +1543,6 @@ document.querySelectorAll('.header-nav a').forEach(link => {
 });
 
 // ============================================================
-// СТИЛЬ ДЛЯ АНИМАЦИИ УВЕДОМЛЕНИЙ
-// ============================================================
-const styleEl = document.createElement('style');
-styleEl.textContent = `
-  @keyframes slideIn {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
-  }
-`;
-document.head.appendChild(styleEl);
-
-// ============================================================
 // ЗАПУСК
 // ============================================================
 updateCounts();
@@ -1683,8 +1550,8 @@ renderCatalog('all');
 updateCartUI();
 
 console.log('🛒 IDshop загружен! Товаров:', products.length);
-console.log('📩 Менеджер: @BiFrOl123');
 console.log('📸 Нажмите на любой товар, чтобы открыть галерею с характеристиками!');
+console.log('📩 Менеджер: @BiFrOl123');
 </script>
 
 </body>
