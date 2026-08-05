@@ -1235,8 +1235,8 @@ document.getElementById('checkoutBtn').addEventListener('click', async function(
   statusEl.className = 'payment-status loading';
   statusEl.textContent = '⏳ Отправка заказа...';
   try {
-    const BOT_TOKEN = 'ВАШ_ТОКЕН_БОТА';
-    const CHAT_ID = 'ВАШ_ID_В_TELEGRAM';
+    const BOT_TOKEN = '8629648785:AAFYLcPBm2QrSJgtG8L0gbgKC4pnnmy7cts';
+    const CHAT_ID = '5628359952';
     const message = `🛒 **Новый заказ!**\n👤 **Имя:** ${name}\n📞 **Телефон:** ${phone}\n✈️ **Telegram:** ${telegram}\n📦 **Товары:**\n${itemsList}\n💰 **Итого:** ${total.toLocaleString()} ₽`;
     const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
