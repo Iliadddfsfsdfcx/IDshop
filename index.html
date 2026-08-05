@@ -136,236 +136,222 @@
       letter-spacing: -0.01em;
     }
 
-    /* Сетка товаров */
+    /* ============================================================
+       КАРТОЧКА ТОВАРА В КАТАЛОГЕ
+    ============================================================ */
     .product-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-      gap: 16px;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 13px;
     }
-    @media (min-width: 600px) {
-      .product-grid { grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); }
-    }
+
     .product-card {
       background: #fff;
-      border-radius: 20px;
-      padding: 16px;
-      box-shadow: 0 2px 12px rgba(0,0,0,0.04);
+      border-radius: 24px;
+      padding: 20px;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.06);
       border: 1px solid #eee;
-      transition: 0.25s ease;
+      transition: 0.3s ease;
+      cursor: pointer;
       display: flex;
       flex-direction: column;
-      cursor: pointer;
     }
     .product-card:hover {
-      transform: translateY(-4px);
-      box-shadow: 0 12px 30px rgba(0,0,0,0.07);
+      transform: translateY(-6px);
+      box-shadow: 0 12px 30px rgba(0,0,0,0.1);
       border-color: #b15f2c;
     }
-    .product-icon {
-      font-size: 2.6rem;
-      text-align: center;
-      padding: 8px 0 4px;
-      height: 80px;
+
+    .product-card .product-icon {
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      background: #f8f9fa;
+      border-radius: 16px;
       display: flex;
       align-items: center;
       justify-content: center;
+      overflow: hidden;
+      margin-bottom: 12px;
+      pointer-events: none;
     }
-    .product-icon img {
-      max-height: 70px;
-      width: auto;
+    .product-card .product-icon img {
+      width: 100%;
+      height: 100%;
       object-fit: contain;
+      padding: 10px;
     }
-    .product-badge {
-      font-size: 0.6rem;
+
+    .product-card .product-name {
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+    .product-card .product-badge {
+      display: inline-block;
+      background: #b15f2c;
+      color: #fff;
+      padding: 2px 12px;
+      border-radius: 20px;
+      font-size: 0.65rem;
       font-weight: 600;
       text-transform: uppercase;
-      color: #fff;
-      background: #b15f2c;
-      padding: 2px 10px;
-      border-radius: 20px;
       align-self: flex-start;
-      margin: 4px 0 6px;
+      margin-bottom: 6px;
     }
-    .product-name { font-weight: 600; font-size: 0.95rem; margin: 4px 0 6px; flex: 1; }
 
-    .product-price {
+    .product-card .product-price {
+      font-size: 1.4rem;
       font-weight: 700;
       color: #b15f2c;
-      font-size: 1.1rem;
-      margin-top: 4px;
-      text-align: center;
+      margin: 6px 0 2px;
     }
-    .product-price .color-price {
-      font-size: 0.7rem;
+    .product-card .product-price .color-price {
+      font-size: 0.75rem;
       font-weight: 400;
       color: #888;
       display: block;
-      margin-top: 2px;
     }
 
-    /* ============================================================
-       ВЫБОР ЦВЕТА И ПАМЯТИ
-    ============================================================ */
-    .color-selector {
+    .product-card .color-selector {
       display: flex;
-      gap: 6px;
-      justify-content: center;
-      margin: 8px 0;
+      gap: 8px;
       flex-wrap: wrap;
+      margin: 8px 0;
     }
-    .color-btn {
-      width: 28px;
-      height: 28px;
+    .product-card .color-btn {
+      width: 32px;
+      height: 32px;
       border-radius: 50%;
       border: 2px solid #ddd;
-      cursor: pointer;
       transition: 0.2s;
-      outline: none;
       padding: 0;
     }
-    .color-btn.active {
+    .product-card .color-btn.active {
       border-color: #b15f2c;
       box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b15f2c;
     }
-    .color-btn:hover {
-      transform: scale(1.1);
-    }
-    .color-btn[style*="background: #f5f5f5;"],
-    .color-btn[style*="background: #ffffff;"] {
-      border-color: #ccc;
-    }
 
-    .storage-selector {
+    .product-card .storage-selector {
       display: flex;
-      gap: 4px;
-      justify-content: center;
-      margin: 8px 0;
+      gap: 6px;
       flex-wrap: wrap;
+      margin: 6px 0;
     }
-    .storage-btn {
-      padding: 4px 10px;
+    .product-card .storage-btn {
+      padding: 4px 12px;
       font-size: 0.7rem;
       font-weight: 600;
       border: 1px solid #ddd;
-      border-radius: 15px;
+      border-radius: 20px;
       background: #f8f8f8;
-      cursor: pointer;
       transition: 0.2s;
       color: #333;
     }
-    .storage-btn.active {
+    .product-card .storage-btn.active {
       background: #b15f2c;
       color: #fff;
       border-color: #b15f2c;
     }
-    .storage-btn:hover:not(.active) {
-      border-color: #b15f2c;
-    }
 
-    .add-to-cart {
+    .product-card .add-to-cart {
       margin-top: 12px;
       background: #b15f2c;
       color: #fff;
-      padding: 8px;
+      padding: 10px;
       border-radius: 30px;
-      font-weight: 500;
+      font-weight: 600;
       transition: 0.2s;
       width: 100%;
+      pointer-events: auto;
     }
-    .add-to-cart:hover { background: #8f4a22; }
+    .product-card .add-to-cart:hover { background: #8f4a22; }
 
-    /* Модальное окно */
-    .product-modal-overlay {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.7);
-      backdrop-filter: blur(8px);
-      z-index: 300;
+    /* ============================================================
+       СТРАНИЦА ТОВАРА
+    ============================================================ */
+    .product-page {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 20px;
-    }
-    .product-modal-overlay.active { display: flex; }
-    .product-modal {
       background: #fff;
-      border-radius: 28px;
-      max-width: 900px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 30px;
-      position: relative;
-      box-shadow: 0 30px 60px rgba(0,0,0,0.4);
+      border-radius: 24px;
+      padding: 40px;
+      box-shadow: 0 4px 30px rgba(0,0,0,0.06);
     }
-    .product-modal .close-modal {
-      position: absolute;
-      top: 16px;
-      right: 20px;
-      font-size: 1.8rem;
-      color: #999;
-      transition: 0.2s;
-      background: none;
-      border: none;
-      cursor: pointer;
-      z-index: 5;
+    .product-page.active {
+      display: block;
     }
-    .product-modal .close-modal:hover { color: #111; transform: rotate(90deg); }
+    .catalog-page.active {
+      display: block;
+    }
+    .catalog-page.hidden {
+      display: none;
+    }
 
-    .modal-layout {
+    .back-link {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #b15f2c;
+      font-weight: 500;
+      cursor: pointer;
+    }
+    .back-link:hover { text-decoration: underline; }
+
+    .product-layout {
       display: flex;
       flex-wrap: wrap;
-      gap: 30px;
+      gap: 40px;
+      align-items: flex-start;
     }
-    .modal-gallery {
-      flex: 1 1 380px;
+
+    .product-gallery {
+      flex: 1 1 400px;
       min-width: 280px;
     }
-    .modal-gallery .main-img {
+    .product-gallery .main-img {
       width: 100%;
-      height: 350px;
+      aspect-ratio: 1 / 1;
       object-fit: contain;
       background: #f8f9fa;
       border-radius: 16px;
       border: 1px solid #eee;
     }
-    .modal-gallery .gallery-nav {
+
+    .thumbnail-gallery {
       display: flex;
-      justify-content: center;
-      align-items: center;
-      gap: 20px;
+      gap: 10px;
+      flex-wrap: wrap;
       margin-top: 16px;
     }
-    .modal-gallery .gallery-nav button {
-      padding: 10px 24px;
-      font-size: 1rem;
-      border: none;
-      border-radius: 30px;
-      background: #b15f2c;
-      color: #fff;
+    .thumbnail-gallery .thumb {
+      width: 80px;
+      height: 80px;
+      border-radius: 12px;
+      border: 2px solid #eee;
+      object-fit: cover;
       cursor: pointer;
-      transition: background 0.2s;
-      font-weight: 500;
+      transition: 0.2s;
+      background: #f8f9fa;
     }
-    .modal-gallery .gallery-nav button:hover:not(:disabled) {
-      background: #8f4a22;
+    .thumbnail-gallery .thumb:hover {
+      border-color: #b15f2c;
+      transform: scale(1.05);
     }
-    .modal-gallery .gallery-nav button:disabled {
-      background: #ccc;
-      cursor: not-allowed;
-      opacity: 0.6;
+    .thumbnail-gallery .thumb.active {
+      border-color: #b15f2c;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b15f2c;
     }
-    .modal-gallery .gallery-nav .counter {
-      font-size: 0.95rem;
-      color: #666;
-      font-weight: 500;
-      min-width: 60px;
-      text-align: center;
+
+    .product-info {
+      flex: 1 1 300px;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
-    .modal-info { flex: 1 1 300px; }
-    .modal-info h2 { font-size: 1.6rem; font-weight: 700; margin-bottom: 6px; }
-    .modal-info .modal-price { font-size: 2rem; font-weight: 700; color: #b15f2c; }
-    .modal-info .modal-badge {
+    .product-info .product-name {
+      font-size: 1.8rem;
+      font-weight: 700;
+    }
+    .product-info .product-badge {
       display: inline-block;
       background: #b15f2c;
       color: #fff;
@@ -374,21 +360,79 @@
       font-size: 0.75rem;
       font-weight: 600;
       text-transform: uppercase;
-      margin: 6px 0 12px;
+      align-self: flex-start;
     }
-    .modal-info .modal-specs {
+    .product-info .product-price {
+      font-size: 2.4rem;
+      font-weight: 700;
+      color: #b15f2c;
+    }
+    .product-info .product-price .color-price {
+      font-size: 0.9rem;
+      font-weight: 400;
+      color: #888;
+      display: block;
+    }
+    .product-info .color-selector {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .product-info .color-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      border: 3px solid #ddd;
+      transition: 0.2s;
+      padding: 0;
+    }
+    .product-info .color-btn.active {
+      border-color: #b15f2c;
+      box-shadow: 0 0 0 2px #fff, 0 0 0 4px #b15f2c;
+    }
+    .product-info .storage-selector {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .product-info .storage-btn {
+      padding: 8px 18px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: 2px solid #ddd;
+      border-radius: 30px;
+      background: #f8f8f8;
+    }
+    .product-info .storage-btn.active {
+      background: #b15f2c;
+      color: #fff;
+      border-color: #b15f2c;
+    }
+    .product-info .add-to-cart {
+      margin-top: 8px;
+      background: #b15f2c;
+      color: #fff;
+      padding: 14px 28px;
+      border-radius: 40px;
+      font-weight: 600;
+      font-size: 1.1rem;
+      width: 100%;
+      max-width: 280px;
+    }
+    .product-info .add-to-cart:hover { background: #8f4a22; }
+
+    .product-info .specs {
       margin-top: 20px;
       border-top: 1px solid #eee;
-      padding-top: 18px;
+      padding-top: 16px;
     }
-    .modal-info .modal-specs h4 {
+    .product-info .specs h4 {
       font-size: 1rem;
       font-weight: 600;
-      margin-bottom: 10px;
-      color: #333;
+      margin-bottom: 8px;
     }
-    .modal-info .modal-specs li {
-      padding: 8px 0;
+    .product-info .specs li {
+      padding: 6px 0;
       border-bottom: 1px solid #f5f5f5;
       font-size: 0.95rem;
       color: #444;
@@ -396,27 +440,15 @@
       align-items: center;
       gap: 8px;
     }
-    .modal-info .modal-specs li::before {
+    .product-info .specs li::before {
       content: "✓";
       color: #27ae60;
       font-weight: 700;
     }
-    .modal-info .modal-add-to-cart {
-      width: 100%;
-      background: #b15f2c;
-      color: #fff;
-      padding: 14px;
-      border-radius: 30px;
-      font-weight: 600;
-      font-size: 1.1rem;
-      margin-top: 20px;
-      transition: 0.2s;
-      border: none;
-      cursor: pointer;
-    }
-    .modal-info .modal-add-to-cart:hover { background: #8f4a22; }
 
-    /* Спецпредложения */
+    /* ============================================================
+       ОСТАЛЬНЫЕ СТИЛИ
+    ============================================================ */
     .special-offer {
       background: #fff;
       border-radius: 24px;
@@ -502,7 +534,7 @@
       overflow-y: auto;
       box-shadow: 0 30px 60px rgba(0,0,0,0.2);
     }
-    .cart-panel .close { float: right; font-size: 1.4rem; color: #999; transition: 0.2s; background: none; border: none; cursor: pointer; }
+    .cart-panel .close { float: right; font-size: 1.4rem; color: #999; background: none; border: none; cursor: pointer; }
     .cart-panel .close:hover { color: #111; }
     .cart-item {
       display: flex;
@@ -554,11 +586,19 @@
       border-radius: 40px;
       font-weight: 600;
       margin-top: 12px;
-      transition: 0.2s;
       border: none;
       cursor: pointer;
     }
     .checkout-btn:hover { background: #333; }
+
+    @media (max-width: 700px) {
+      .product-page { padding: 20px; }
+      .product-layout { gap: 24px; }
+      .product-info .product-name { font-size: 1.4rem; }
+      .product-info .product-price { font-size: 1.8rem; }
+      .product-info .add-to-cart { max-width: 100%; }
+      .product-grid { grid-template-columns: 1fr; }
+    }
 
     @media (max-width: 600px) {
       .hero h1 { font-size: 1.8rem; }
@@ -566,14 +606,13 @@
       .header-nav a { font-size: 0.75rem; }
       .special-offer ul { grid-template-columns: 1fr; }
       .contacts .row { grid-template-columns: 1fr; }
-      .product-grid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); }
       .filter-bar { gap: 6px; }
       .filter-btn { padding: 8px 14px; font-size: 0.8rem; }
       .cart-btn { padding: 6px 12px; font-size: 0.75rem; }
-      .product-modal { padding: 20px; }
-      .modal-gallery .main-img { height: 220px; }
-      .modal-gallery .gallery-nav button { padding: 8px 16px; font-size: 0.9rem; }
+      .product-grid { grid-template-columns: 1fr; }
+      .thumbnail-gallery .thumb { width: 60px; height: 60px; }
     }
+
     @media (max-width: 480px) {
       .header .container { flex-direction: column; align-items: stretch; gap: 6px; }
       .header-nav { justify-content: center; }
@@ -588,11 +627,11 @@
   <div class="container">
     <a href="/" class="logo">ID<span>shop</span></a>
     <nav class="header-nav">
-      <a href="#catalog">Каталог</a>
-      <a href="#delivery">Доставка</a>
+      <a href="#catalog" onclick="showCatalog(); return false;">Каталог</a>
+      <a href="#delivery">Оплата</a>
       <a href="#contacts">Контакты</a>
     </nav>
-    <a href="tel:+78122440088" class="header-phone">+7 (812) 244-00-88</a>
+    <a href="tel:+7 (918) 091-11-61" class="header-phone">+7 (918) 091-11-61 </a>
     <button class="cart-btn" id="cartToggle">🛒 <span id="cartCount">0</span> · <span id="cartTotal">0</span> ₽</button>
   </div>
 </header>
@@ -607,16 +646,40 @@
 
 <main class="container">
 
-  <section class="section" id="catalog">
+  <!-- КАТАЛОГ -->
+  <section class="section catalog-page active" id="catalogPage">
     <h2 class="section-title">📦 Каталог</h2>
     <div class="filter-bar" id="filterBar">
       <button class="filter-btn active" data-filter="all">Все <span class="count" id="countAll">0</span></button>
       <button class="filter-btn" data-filter="Смартфоны">📱 Смартфоны <span class="count" id="countСмартфоны">0</span></button>
-      <button class="filter-btn" data-filter="Ноутбуки">💻 Ноутбуки <span class="count" id="countНоутбуки">0</span></button>
-      <button class="filter-btn" data-filter="Планшеты">📟 Планшеты <span class="count" id="countПланшеты">0</span></button>
-      <button class="filter-btn" data-filter="Наушники">🎧 Наушники <span class="count" id="countНаушники">0</span></button>
     </div>
     <div class="product-grid" id="productGrid"></div>
+  </section>
+
+  <!-- СТРАНИЦА ТОВАРА -->
+  <section class="section product-page" id="productPage">
+    <a class="back-link" onclick="showCatalog(); return false;">← Назад в каталог</a>
+    <div class="product-layout" id="productLayout">
+      <div class="product-gallery">
+        <img src="" alt="iPhone 17 Pro Max" class="main-img" id="mainImage">
+        <div class="thumbnail-gallery" id="thumbnailGallery"></div>
+      </div>
+      <div class="product-info">
+        <div class="product-badge" id="badge">Новинка</div>
+        <h1 class="product-name" id="productName">iPhone 17 Pro Max</h1>
+        <div class="product-price" id="priceDisplay">
+          109 990 ₽
+          <span class="color-price" id="colorPriceLabel">Orange · 256GB</span>
+        </div>
+        <div class="color-selector" id="colorSelector"></div>
+        <div class="storage-selector" id="storageSelector"></div>
+        <button class="add-to-cart" id="addToCartBtn">🛒 Добавить в корзину</button>
+        <div class="specs">
+          <h4>📋 Характеристики</h4>
+          <ul id="specsList"></ul>
+        </div>
+      </div>
+    </div>
   </section>
 
   <!-- Акции -->
@@ -625,35 +688,21 @@
       <h3 style="font-size:1.2rem;">🔥 Акции и специальные предложения</h3>
       <p style="color:#666; margin-top:4px;">Горячие скидки! Успейте купить технику по выгодным ценам.</p>
       <ul>
-        <li>iPhone 15 Pro — скидка 10% по промокоду ID2026</li>
-        <li>Apple Watch SE — цена снижена на 3000 ₽</li>
-        <li>Sony WH-1000XM5 — экономия 5500 ₽</li>
-        <li>JBL Charge 5 — специальная цена 13 990 ₽</li>
-        <li>iPad 10.9 — скидка 4000 ₽</li>
       </ul>
-      <p style="margin-top:14px; font-weight:500;">📲 Подпишитесь на <a href="#" style="color:#b15f2c;">Telegram-канал</a></p>
+      <p style="margin-top:14px; font-weight:500;">📲 Подпишитесь на <a href="#" style="color:#b15f2c;">Telegram-канал https://t.me/AshopRu </a></p>
     </div>
   </section>
 
-  <!-- Доставка -->
+  <!-- Оплата -->
   <section class="section" id="delivery">
-    <h2 class="section-title">🚚 Доставка и оплата</h2>
-    <p style="color:#555; margin-bottom:16px;">Быстрая доставка по Санкт-Петербургу и всей России</p>
+    <h2 class="section-title">Оплата</h2>
+    <p style="color:#555; margin-bottom:16px;"> Оплата принимается только за наличные. Для покупки товара за безнал перейдите на ссайт
+       http://idshop023.tilda.ws/?tfc_storepartuid%5B726831251%5D=iPhone+17&tfc_div=:::#rec726831251 </p>
     <div class="info-grid">
-      <div class="info-card"><div class="icon">🚚</div><h4>Доставка за день</h4><p>По СПб — сегодня, по России 1–3 дня</p></div>
-      <div class="info-card"><div class="icon">✅</div><h4>Гарантия</h4><p>Только оригинал от поставщиков</p></div>
-      <div class="info-card"><div class="icon">🔄</div><h4>Trade-in</h4><p>Обмен с доплатой</p></div>
-      <div class="info-card"><div class="icon">💰</div><h4>Рассрочка 0%</h4><p>Без переплат</p></div>
     </div>
     <div style="background:#fff; border-radius:20px; padding:20px 24px; border:1px solid #eee; margin-top:20px;">
-      <p><strong>🚚 Доставка в день заказа</strong> — для заказов по СПб до 18:00</p>
-      <ul style="margin-top:10px; color:#555; font-size:0.95rem;">
-        <li>• Самовывоз — бесплатно (м. Площадь Восстания)</li>
-        <li>• Курьерская доставка по СПб — 300 ₽ (бесплатно от 50 000 ₽)</li>
-        <li>• Доставка по России — от 500 ₽, 1-3 дня</li>
-        <li>• Срочная доставка — за 2 часа по СПб (+500 ₽)</li>
       </ul>
-      <p style="margin-top:12px;"><strong>Способы оплаты:</strong> Карты, Apple Pay, Google Pay, рассрочка, наличные</p>
+      <p style="margin-top:12px;"><strong>Способы оплаты:</strong>  наличные</p>
     </div>
   </section>
 
@@ -663,24 +712,13 @@
     <div class="contacts">
       <p style="color:#555;">Мы всегда на связи и готовы помочь!</p>
       <div class="row">
-        <div class="item">📞 <a href="tel:+78122440088">+7 (812) 244-00-88</a></div>
-        <div class="item">✉️ <a href="mailto:info@idshop.ru">info@idshop.ru</a></div>
-        <div class="item">📱 <a href="#">@idshop_support</a> (Telegram)</div>
-        <div class="item">📍 Санкт-Петербург, Невский пр., 88</div>
-        <div class="item">🕐 ежедневно, 10:00 – 21:00</div>
+        <div class="item">📞 <a href="tel:+78122440088">+7 (993) 071-18-61 или +7 (918) 091-11-61 </a></div>
+        <div class="item">📱 <a href="#">@BiFrOl123</a> (Telegram)</div>
       </div>
     </div>
   </section>
 
 </main>
-
-<!-- МОДАЛЬНОЕ ОКНО ТОВАРА -->
-<div class="product-modal-overlay" id="productModal">
-  <div class="product-modal">
-    <button class="close-modal" id="closeModal">✕</button>
-    <div class="modal-layout" id="modalLayout"></div>
-  </div>
-</div>
 
 <!-- КОРЗИНА -->
 <div class="cart-overlay" id="cartOverlay">
@@ -725,13 +763,8 @@
 </footer>
 
 <script>
-// ============================================================
-// ДАННЫЕ ТОВАРОВ (С ЦВЕТАМИ И ПАМЯТЬЮ)
-// ============================================================
+
 const products = [
-  // ============================================================
-  // IPHONE 17 PRO MAX (ДАННЫЕ ИЗ TILDA)
-  // ============================================================
   { 
     id: 1, 
     name: "iPhone 17 Pro Max", 
@@ -743,67 +776,77 @@ const products = [
       { color: "Orange", hex: "#FF6B35", image: "https://static.tildacdn.com/stor3839-6363-4236-a462-643263353634/57849844.png", storage: "512GB", price: 132990 },
       { color: "Orange", hex: "#FF6B35", image: "https://static.tildacdn.com/stor3839-6363-4236-a462-643263353634/57849844.png", storage: "1024GB", price: 147990 },
       { color: "Orange", hex: "#FF6B35", image: "https://static.tildacdn.com/stor3839-6363-4236-a462-643263353634/57849844.png", storage: "2048GB", price: 169990 },
-      
       { color: "Blue", hex: "#4A90D9", image: "https://static.tildacdn.com/stor3930-6636-4433-b664-386565643366/95994090.png", storage: "256GB", price: 109990 },
       { color: "Blue", hex: "#4A90D9", image: "https://static.tildacdn.com/stor3930-6636-4433-b664-386565643366/95994090.png", storage: "512GB", price: 132990 },
       { color: "Blue", hex: "#4A90D9", image: "https://static.tildacdn.com/stor3930-6636-4433-b664-386565643366/95994090.png", storage: "1024GB", price: 147990 },
       { color: "Blue", hex: "#4A90D9", image: "https://static.tildacdn.com/stor3930-6636-4433-b664-386565643366/95994090.png", storage: "2048GB", price: 165990 },
-      
       { color: "Silver", hex: "#C0C0C0", image: "https://static.tildacdn.com/stor3635-3239-4136-b364-373863616561/78991244.png", storage: "256GB", price: 109990 },
       { color: "Silver", hex: "#C0C0C0", image: "https://static.tildacdn.com/stor3635-3239-4136-b364-373863616561/78991244.png", storage: "512GB", price: 132990 },
       { color: "Silver", hex: "#C0C0C0", image: "https://static.tildacdn.com/stor3635-3239-4136-b364-373863616561/78991244.png", storage: "1024GB", price: 147990 },
       { color: "Silver", hex: "#C0C0C0", image: "https://static.tildacdn.com/stor3635-3239-4136-b364-373863616561/78991244.png", storage: "2048GB", price: 179990 }
     ],
-    specs: [
-      "Экран: 6.9″ OLED, 120 Гц",
-      "Процессор: Apple A19 Pro",
-      "Камера: 48 МП + 12 МП + 12 МП",
-      "Аккумулятор: до 32 ч",
-      "Вес: 225 г"
-    ]
+  
   },
-  // ============================================================
-  // ОСТАЛЬНЫЕ ТОВАРЫ (МОЖНО ДОБАВИТЬ ПО АНАЛОГИИ)
-  // ============================================================
-  { 
+
+   { 
     id: 2, 
-    name: "iPhone 15 Pro", 
+    name: "iPhone 17 Pro", 
+    icon: "📱", 
+    badge: "Новинка", 
+    category: "Смартфоны",
+    variants: [
+      { color: "Cosmic Orange", hex: "#F77E2D", image: "https://static.tildacdn.com/stor3839-6363-4236-a462-643263353634/57849844.png", storage: "256GB", price: 95900 },
+      { color: "Cosmic Orange", hex: "#F77E2D", image: "https://static.tildacdn.com/stor3839-6363-4236-a462-643263353634/57849844.png", storage: "512GB", price: 115900 },
+      { color: "Cosmic Orange", hex: "#F77E2D", image: "https://static.tildacdn.com/stor3839-6363-4236-a462-643263353634/57849844.png", storage: "1024GB", price: 130000 },
+      { color: "Deep Blue", hex: "#32374A", image: "https://static.tildacdn.com/stor3930-6636-4433-b664-386565643366/95994090.png", storage: "256GB", price: 95600 },
+      { color: "Deep Blue", hex: "#32374A", image: "https://static.tildacdn.com/stor3930-6636-4433-b664-386565643366/95994090.png", storage: "512GB", price: 115900 },
+      { color: "Deep Blue", hex: "#32374A", image: "https://static.tildacdn.com/stor3930-6636-4433-b664-386565643366/95994090.png", storage: "1024GB", price: 130500 },
+      { color: "Silver", hex: "#F5F5F5", image: "https://static.tildacdn.com/stor3635-3239-4136-b364-373863616561/78991244.png", storage: "256GB", price: 97400 },
+      { color: "Silver", hex: "#F5F5F5", image: "https://static.tildacdn.com/stor3635-3239-4136-b364-373863616561/78991244.png", storage: "512GB", price: 117400 },
+      { color: "Silver", hex: "#F5F5F5", image: "https://static.tildacdn.com/stor3635-3239-4136-b364-373863616561/78991244.png", storage: "1024GB", price: 131000 }
+    ],
+  
+  },
+
+{ 
+    id: 3, 
+    name: "iPhone 17 Air", 
+    icon: "📱", 
+    badge: "Новинка", 
+    category: "Смартфоны",
+    variants: [
+      { color: " Sky Blue", hex: "#F0F9FF", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-skyblue?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcnR3aXI2UmJNYjhmODd5OGtKRlJRN0FLaEM4VGVnOFFZVWtXR1EwaEFhTTB3c2RZTXk1UXcvbG5ySGFWbG1kZTE1Y2l3SHZ0NkJ3ek5MejNZaktIRFA&traceId=1", storage: "256GB", price: 73000 },
+      { color: " Sky Blue", hex: "#F0F9FF", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-skyblue?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcnR3aXI2UmJNYjhmODd5OGtKRlJRN0FLaEM4VGVnOFFZVWtXR1EwaEFhTTB3c2RZTXk1UXcvbG5ySGFWbG1kZTE1Y2l3SHZ0NkJ3ek5MejNZaktIRFA&traceId=1", storage: "512GB", price: 81300 },
+      { color: " Sky Blue", hex: "#F0F9FF", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-skyblue?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcnR3aXI2UmJNYjhmODd5OGtKRlJRN0FLaEM4VGVnOFFZVWtXR1EwaEFhTTB3c2RZTXk1UXcvbG5ySGFWbG1kZTE1Y2l3SHZ0NkJ3ek5MejNZaktIRFA&traceId=1", storage: "1024GB", price: 92000 },
+      { color: " Light Gold", hex: "#FFFCF5", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-lightgold?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcGFDdFMvVG1KZ1loaks5VzlLRGZIZkpFd0xhWDVibStLdGRYRmxkNGI4VTR2UjRaSC9URTlmd0FSb1ZTWjRnb3NmclJJZnl5SmNFYUJGS2w3dHkrT2M&traceId=1", storage: "256GB", price: 73500 },
+      { color: " Light Gold", hex: "#FFFCF5", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-lightgold?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcGFDdFMvVG1KZ1loaks5VzlLRGZIZkpFd0xhWDVibStLdGRYRmxkNGI4VTR2UjRaSC9URTlmd0FSb1ZTWjRnb3NmclJJZnl5SmNFYUJGS2w3dHkrT2M&traceId=1", storage: "512GB", price: 81300 },
+      { color: " Light Gold", hex: "#FFFCF5", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-lightgold?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcGFDdFMvVG1KZ1loaks5VzlLRGZIZkpFd0xhWDVibStLdGRYRmxkNGI4VTR2UjRaSC9URTlmd0FSb1ZTWjRnb3NmclJJZnl5SmNFYUJGS2w3dHkrT2M&traceId=1", storage: "1024GB", price: 95300 },
+      { color: " Cloud White ", hex: "#FCFCFC", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-cloudwhite?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcC9Jb0ZoZTZNQ2p1aEdieGdVdmJWZWd2S3NaRzcrU0dmYjNHTUFiMnlsWFUxSlgrVWMrMzU1OXo2c2JyNjJZTGlGd3hqTVpxNDd1K1VJKzhSUk5EaUo&traceId=1", storage: "256GB", price: 73900 },
+      { color: " Cloud White ", hex: "#FCFCFC", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-cloudwhite?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcC9Jb0ZoZTZNQ2p1aEdieGdVdmJWZWd2S3NaRzcrU0dmYjNHTUFiMnlsWFUxSlgrVWMrMzU1OXo2c2JyNjJZTGlGd3hqTVpxNDd1K1VJKzhSUk5EaUo&traceId=1", storage: "512GB", price: 85900 },
+      { color: " Cloud White ", hex: "#FCFCFC", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-cloudwhite?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1ZtcC9Jb0ZoZTZNQ2p1aEdieGdVdmJWZWd2S3NaRzcrU0dmYjNHTUFiMnlsWFUxSlgrVWMrMzU1OXo2c2JyNjJZTGlGd3hqTVpxNDd1K1VJKzhSUk5EaUo&traceId=1", storage: "1024GB", price: 96000 },
+      { color: "Space Black", hex: "#000000", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-spaceblack?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1Ztcit0SFUxZzlOYjFnK2g1TG9hVnNYcmd2S3NaRzcrU0dmYjNHTUFiMnlsWFUxSlgrVWMrMzU1OXo2c2JyNjJZTGlaMVdFU2dmejhESzZKZmZKVm4vRFY&traceId=1", storage: "256GB", price: 74400 },
+      { color: "Space Black", hex: "#000000", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-spaceblack?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1Ztcit0SFUxZzlOYjFnK2g1TG9hVnNYcmd2S3NaRzcrU0dmYjNHTUFiMnlsWFUxSlgrVWMrMzU1OXo2c2JyNjJZTGlaMVdFU2dmejhESzZKZmZKVm4vRFY&traceId=1", storage: "512GB", price: 84300 },
+      { color: "Space Black", hex: "#000000", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-air-finish-select-202509-spaceblack?wid=5120&hei=2880&fmt=webp&qlt=90&.v=NUpaQVl1bitSNmJWZUdKdi9QZHhsQnMyOXpiUEVyWXc0UFVFMUg1R1Ztcit0SFUxZzlOYjFnK2g1TG9hVnNYcmd2S3NaRzcrU0dmYjNHTUFiMnlsWFUxSlgrVWMrMzU1OXo2c2JyNjJZTGlaMVdFU2dmejhESzZKZmZKVm4vRFY&traceId=1", storage: "1024GB", price: 96000 }
+    ],
+  },
+
+ { 
+    id: 4, 
+    name: "iPhone 17", 
     icon: "📱", 
     badge: "Хит", 
     category: "Смартфоны",
     variants: [
-      { color: "Черный", hex: "#1a1a1a", image: "https://cdn.dummyjson.com/products/images/mobile/iPhone%2015%20Pro/1.png", storage: "128GB", price: 89990 },
-      { color: "Черный", hex: "#1a1a1a", image: "https://cdn.dummyjson.com/products/images/mobile/iPhone%2015%20Pro/1.png", storage: "256GB", price: 99990 },
-      { color: "Белый", hex: "#f5f5f5", image: "https://cdn.dummyjson.com/products/images/mobile/iPhone%2015%20Pro/2.png", storage: "128GB", price: 91990 },
-      { color: "Белый", hex: "#f5f5f5", image: "https://cdn.dummyjson.com/products/images/mobile/iPhone%2015%20Pro/2.png", storage: "256GB", price: 101990 }
+      { color: "Black", hex: "#353839", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-202509-black_GEO_US?wid=5120&hei=2880&fmt=webp&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxa3pYQjBteGp2cFFHL09TNGhVUUhxeHFkSUJZcmNjVXZ4cDk3YTVMcWk4SHF2TWlpSzUzejRCZGt2SjJUNGl1VEE4bm1RcmlWRWp2eDN1WHNkSjNmUlkwQ2hTNHZjREFYdVBRanJ6N1p0WHI&traceId=1 ", storage: "256GB", price: 76400 },
+      { color: "White", hex: "#F5F5F5", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-202509-white_GEO_US?wid=5120&hei=2880&fmt=webp&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxclZmSzgzdlhzQS95ekpRalhXU0JMVkRQR0pzaFhHemZ3ZzZNcDlHRHpJYnF2TWlpSzUzejRCZGt2SjJUNGl1VEE4bm1RcmlWRWp2eDN1WHNkSjNmUmFBdlBzZ01jTzlOOGhYc3dpcENYM2Y&traceId=1", storage: "256GB", price: 76100 },
+      { color: " Mist Blue", hex: "#96AED1", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-202509-mistblue_GEO_US?wid=5120&hei=2880&fmt=webp&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxcFYyWWhPSUg0YytZdmJ2dmY4d09xckN0VFdyaFlNakY5MGMxMWhINEhMWmxjZnhHRHJyenVmME5KTm9Sd1ZaU3NqbWRhTGpRM2xxVWJRWUhSaDlCQ3JHYmE3Q0tucGdwdjhDQ1JZbjRxQXRka0xmckVNVTBkS20yTzkwa0dhU09n&traceId=1", storage: "256GB", price: 76100 },
+      { color: " Sage", hex: "#A9B689", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-202509-sage_GEO_US?wid=5120&hei=2880&fmt=webp&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxZ3VBTlNROXF1MzBwZUoyNEVtMWw3aEtLUmpmVEZhTFpRYkxNWDZBb1R3dGd2S3NaRzcrU0dmYjNHTUFiMnlsWFUxSlgrVWMrMzU1OXo2c2JyNjJZTGcvWXoydVhtUUJyekgyU21tRjFxUUM&traceId=1", storage: "256GB", price: 76100 },
+       { color: "Lavender", hex: "#DFCEEA", image: "https://store.storeimages.cdn-apple.com/1/as-images.apple.com/is/iphone-17-finish-select-202509-lavender_GEO_US?wid=5120&hei=2880&fmt=webp&qlt=90&.v=WGdCRlQ0YVlqbTdXTEkxRnVQb0oxbGoraU1aeXdWbEh0SUtyMmtxWGg5dUpDNHBIcmowQ3VoNVJwTm5xckpDV2xjZnhHRHJyenVmME5KTm9Sd1ZaU3NqbWRhTGpRM2xxVWJRWUhSaDlCQ3FTZnZjRTZTT0R6VFJnZ01JbHJqd0hlODBad1VqYUZ3RW54YkRKL2hzbXVR&traceId=1", storage: "256GB", price: 76300 }
     ],
-    specs: [
-      "Экран: 6.1″ OLED, 120 Гц",
-      "Процессор: Apple A17 Pro",
-      "Камера: 48 МП + 12 МП + 12 МП",
-      "Аккумулятор: до 23 ч",
-      "Вес: 187 г"
-    ]
+   
   },
-  { 
-    id: 3, 
-    name: "MacBook Air 13 M2", 
-    icon: "💻", 
-    badge: null, 
-    category: "Ноутбуки",
-    variants: [
-      { color: "Серебристый", hex: "#e0e0e0", image: "https://cdn.dummyjson.com/products/images/laptop/MacBook%20Air%20M2/1.png", storage: "8/256GB", price: 94990 },
-      { color: "Серебристый", hex: "#e0e0e0", image: "https://cdn.dummyjson.com/products/images/laptop/MacBook%20Air%20M2/1.png", storage: "8/512GB", price: 109990 },
-      { color: "Звездный свет", hex: "#f0e6d3", image: "https://cdn.dummyjson.com/products/images/laptop/MacBook%20Air%20M2/2.png", storage: "8/256GB", price: 96990 },
-      { color: "Звездный свет", hex: "#f0e6d3", image: "https://cdn.dummyjson.com/products/images/laptop/MacBook%20Air%20M2/2.png", storage: "8/512GB", price: 111990 }
-    ],
-    specs: [
-      "Экран: 13.6″ Liquid Retina",
-      "Процессор: Apple M2",
-      "Вес: 1.24 кг",
-      "Аккумулятор: до 18 ч"
-    ]
-  }
+
+
 ];
 
 // ============================================================
@@ -811,11 +854,147 @@ const products = [
 // ============================================================
 let cart = [];
 let currentFilter = 'all';
-let currentModalProduct = null;
-let currentModalImageIndex = 0;
+let currentProduct = null;
+let selectedColor = "";
+let selectedStorage = "";
+let currentImageIndex = 0;
 
 // ============================================================
-// ФУНКЦИЯ ОТОБРАЖЕНИЯ КАТАЛОГА
+// ПЕРЕКЛЮЧЕНИЕ МЕЖДУ КАТАЛОГОМ И СТРАНИЦЕЙ ТОВАРА
+// ============================================================
+function showCatalog() {
+  document.getElementById('catalogPage').className = 'section catalog-page active';
+  document.getElementById('productPage').className = 'section product-page';
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function showProduct(productId) {
+  const product = products.find(p => p.id === productId);
+  if (!product) {
+    console.error('Товар не найден! ID:', productId);
+    return;
+  }
+  currentProduct = product;
+  selectedColor = product.variants[0].color;
+  selectedStorage = product.variants[0].storage;
+  currentImageIndex = 0;
+  document.getElementById('catalogPage').className = 'section catalog-page hidden';
+  document.getElementById('productPage').className = 'section product-page active';
+  renderProductPage();
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+// ============================================================
+// ОТРИСОВКА СТРАНИЦЫ ТОВАРА
+// ============================================================
+function renderProductPage() {
+  if (!currentProduct) return;
+  const p = currentProduct;
+  const currentVariant = p.variants.find(v =>
+    v.color === selectedColor && v.storage === selectedStorage
+  ) || p.variants[0];
+
+  const allImages = [...new Map(p.variants.map(v => [v.image, v])).keys()];
+
+  document.getElementById('mainImage').src = allImages[currentImageIndex] || currentVariant.image;
+  document.getElementById('mainImage').alt = `${p.name} ${selectedColor} ${selectedStorage}`;
+
+  const gallery = document.getElementById('thumbnailGallery');
+  gallery.innerHTML = allImages.map((img, idx) =>
+    `<img src="${img}" class="thumb ${idx === currentImageIndex ? 'active' : ''}" data-index="${idx}" alt="Фото ${idx + 1}">`
+  ).join('');
+
+  gallery.querySelectorAll('.thumb').forEach(thumb => {
+    thumb.addEventListener('click', function() {
+      const idx = parseInt(this.dataset.index);
+      if (idx !== currentImageIndex) {
+        currentImageIndex = idx;
+        renderProductPage();
+      }
+    });
+  });
+
+  document.getElementById('badge').textContent = p.badge || '';
+  document.getElementById('badge').style.display = p.badge ? 'inline-block' : 'none';
+  document.getElementById('productName').textContent = p.name;
+
+  document.getElementById('priceDisplay').innerHTML = `
+    ${currentVariant.price.toLocaleString()} ₽
+    <span class="color-price">${selectedColor} · ${selectedStorage}</span>
+  `;
+
+  const uniqueColors = [...new Map(p.variants.map(v => [v.color, v])).values()];
+  const colorSelector = document.getElementById('colorSelector');
+  colorSelector.innerHTML = uniqueColors.map(color =>
+    `<button class="color-btn ${color.color === selectedColor ? 'active' : ''}"
+            style="background: ${color.hex};"
+            data-color="${color.color}"
+            title="${color.color}"></button>`
+  ).join('');
+
+  const uniqueStorages = [...new Map(p.variants.map(v => [v.storage, v])).values()];
+  const storageSelector = document.getElementById('storageSelector');
+  storageSelector.innerHTML = uniqueStorages.map(storage =>
+    `<button class="storage-btn ${storage.storage === selectedStorage ? 'active' : ''}"
+            data-storage="${storage.storage}">${storage.storage}</button>`
+  ).join('');
+
+  const specsList = document.getElementById('specsList');
+  specsList.innerHTML = p.specs.map(s => `<li>${s}</li>`).join('');
+
+  updateCartUI();
+}
+
+// ============================================================
+// ОБРАБОТЧИКИ ДЛЯ СТРАНИЦЫ ТОВАРА
+// ============================================================
+document.addEventListener('click', function(e) {
+  if (e.target.classList.contains('color-btn') && e.target.closest('#colorSelector')) {
+    const color = e.target.dataset.color;
+    if (color && color !== selectedColor) {
+      selectedColor = color;
+      currentImageIndex = 0;
+      renderProductPage();
+    }
+  }
+
+  if (e.target.classList.contains('storage-btn') && e.target.closest('#storageSelector')) {
+    const storage = e.target.dataset.storage;
+    if (storage && storage !== selectedStorage) {
+      selectedStorage = storage;
+      currentImageIndex = 0;
+      renderProductPage();
+    }
+  }
+
+  if (e.target.id === 'addToCartBtn') {
+    if (!currentProduct) return;
+    const currentVariant = currentProduct.variants.find(v =>
+      v.color === selectedColor && v.storage === selectedStorage
+    ) || currentProduct.variants[0];
+    const existing = cart.find(item =>
+      item.id === currentProduct.id &&
+      item.selectedColor === selectedColor &&
+      item.selectedStorage === selectedStorage
+    );
+    if (existing) {
+      existing.qty += 1;
+    } else {
+      cart.push({
+        ...currentProduct,
+        qty: 1,
+        selectedColor,
+        selectedStorage,
+        price: currentVariant.price
+      });
+    }
+    updateCartUI();
+    showNotification(`✅ ${currentProduct.name} (${selectedColor}, ${selectedStorage}) добавлен!`);
+  }
+});
+
+// ============================================================
+// КАТАЛОГ
 // ============================================================
 function renderCatalog(filter = 'all') {
   const grid = document.getElementById('productGrid');
@@ -830,108 +1009,86 @@ function renderCatalog(filter = 'all') {
   }
 
   grid.innerHTML = filtered.map(p => {
-    // Получаем уникальные цвета и объемы памяти
-    const uniqueColors = [...new Map(p.variants.map(v => [v.color, v])).values()];
-    const uniqueStorages = [...new Map(p.variants.map(v => [v.storage, v])).values()];
-    
     const defaultVariant = p.variants[0];
     const defaultImage = defaultVariant.image.startsWith('http') 
       ? `<img src="${defaultVariant.image}" alt="${p.name}">` 
       : p.icon;
+    const uniqueColors = [...new Map(p.variants.map(v => [v.color, v])).values()];
+    const uniqueStorages = [...new Map(p.variants.map(v => [v.storage, v])).values()];
 
     return `
     <div class="product-card" data-id="${p.id}">
       <div class="product-icon">${defaultImage}</div>
       ${p.badge ? `<span class="product-badge">${p.badge}</span>` : ''}
       <div class="product-name">${p.name}</div>
-      
-      <!-- Выбор цвета -->
-      <div class="color-selector" data-product="${p.id}">
+      <div class="product-price">
+        ${defaultVariant.price.toLocaleString()} ₽
+        <span class="color-price">${defaultVariant.color} · ${defaultVariant.storage}</span>
+      </div>
+      <div class="color-selector">
         ${uniqueColors.map((color, index) => `
           <button class="color-btn ${index === 0 ? 'active' : ''}" 
                   data-color="${color.color}" 
                   data-image="${color.image}"
                   style="background: ${color.hex};"
-                  title="${color.color}">
-          </button>
+                  title="${color.color}"></button>
         `).join('')}
       </div>
-      
-      <!-- Выбор памяти -->
-      <div class="storage-selector" data-product="${p.id}">
+      <div class="storage-selector">
         ${uniqueStorages.map((storage, index) => `
           <button class="storage-btn ${index === 0 ? 'active' : ''}" 
-                  data-storage="${storage.storage}">
-            ${storage.storage}
-          </button>
+                  data-storage="${storage.storage}">${storage.storage}</button>
         `).join('')}
       </div>
-      
-      <div class="product-price" id="price-${p.id}">
-        ${defaultVariant.price.toLocaleString()} ₽
-        <span class="color-price">${defaultVariant.color} · ${defaultVariant.storage}</span>
-      </div>
-      
       <button class="add-to-cart" data-id="${p.id}">В корзину</button>
     </div>
   `}).join('');
 
   // ============================================================
-  // ЛОГИКА ВЫБОРА ЦВЕТА (меняет картинку)
-  // ============================================================
-  document.querySelectorAll('.color-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      const parent = this.closest('.color-selector');
-      parent.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      
-      const imageUrl = this.dataset.image;
-      const productCard = this.closest('.product-card');
-      const iconContainer = productCard.querySelector('.product-icon');
-      if (iconContainer && imageUrl && imageUrl.startsWith('http')) {
-        iconContainer.innerHTML = `<img src="${imageUrl}" alt="phone">`;
-      }
-      
-      // Обновляем цену
-      updatePrice(productCard);
-    });
-  });
-
-  // ============================================================
-  // ЛОГИКА ВЫБОРА ПАМЯТИ (меняет цену)
-  // ============================================================
-  document.querySelectorAll('.storage-btn').forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      e.stopPropagation();
-      const parent = this.closest('.storage-selector');
-      parent.querySelectorAll('.storage-btn').forEach(b => b.classList.remove('active'));
-      this.classList.add('active');
-      
-      // Обновляем цену
-      const productCard = this.closest('.product-card');
-      updatePrice(productCard);
-    });
-  });
-
-  // ============================================================
-  // ОТКРЫТИЕ МОДАЛКИ ПО КЛИКУ НА КАРТОЧКУ
+  // ОБРАБОТЧИКИ ДЛЯ КАТАЛОГА (ИСПРАВЛЕННЫЕ)
   // ============================================================
   document.querySelectorAll('.product-card').forEach(card => {
     card.addEventListener('click', function(e) {
+      // Если клик по кнопке "В корзину" или по цвету/памяти — не открываем страницу товара
       if (e.target.classList.contains('add-to-cart') || 
           e.target.classList.contains('color-btn') || 
           e.target.classList.contains('storage-btn')) {
         return;
       }
       const id = parseInt(this.dataset.id);
-      openProductModal(id);
+      console.log('Открываем товар с ID:', id); // Отладка
+      showProduct(id);
     });
   });
 
-  // ============================================================
-  // КНОПКА "В КОРЗИНУ"
-  // ============================================================
+  // Логика выбора цвета в каталоге
+  document.querySelectorAll('.color-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const parent = this.closest('.color-selector');
+      parent.querySelectorAll('.color-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const imageUrl = this.dataset.image;
+      const productCard = this.closest('.product-card');
+      const iconContainer = productCard.querySelector('.product-icon');
+      if (iconContainer && imageUrl && imageUrl.startsWith('http')) {
+        iconContainer.innerHTML = `<img src="${imageUrl}" alt="phone">`;
+      }
+      updatePrice(productCard);
+    });
+  });
+
+  document.querySelectorAll('.storage-btn').forEach(btn => {
+    btn.addEventListener('click', function(e) {
+      e.stopPropagation();
+      const parent = this.closest('.storage-selector');
+      parent.querySelectorAll('.storage-btn').forEach(b => b.classList.remove('active'));
+      this.classList.add('active');
+      const productCard = this.closest('.product-card');
+      updatePrice(productCard);
+    });
+  });
+
   document.querySelectorAll('.add-to-cart').forEach(btn => {
     btn.addEventListener('click', function(e) {
       e.stopPropagation();
@@ -939,33 +1096,20 @@ function renderCatalog(filter = 'all') {
       const card = this.closest('.product-card');
       const colorBtn = card.querySelector('.color-btn.active');
       const storageBtn = card.querySelector('.storage-btn.active');
-      
       const selectedColor = colorBtn ? colorBtn.dataset.color : 'Стандартный';
       const selectedStorage = storageBtn ? storageBtn.dataset.storage : 'Стандартный';
-      
       const product = products.find(p => p.id === id);
       if (!product) return;
-      
-      // Находим цену для выбранной комбинации
       const variant = product.variants.find(v => 
         v.color === selectedColor && v.storage === selectedStorage
       );
       const price = variant ? variant.price : product.variants[0].price;
-      
-      const cartItem = {
-        ...product,
-        qty: 1,
-        selectedColor: selectedColor,
-        selectedStorage: selectedStorage,
-        price: price
-      };
-      
+      const cartItem = { ...product, qty: 1, selectedColor, selectedStorage, price };
       const existing = cart.find(item => 
         item.id === id && 
         item.selectedColor === selectedColor && 
         item.selectedStorage === selectedStorage
       );
-      
       if (existing) {
         existing.qty += 1;
       } else {
@@ -977,23 +1121,17 @@ function renderCatalog(filter = 'all') {
   });
 }
 
-// ============================================================
-// ФУНКЦИЯ ОБНОВЛЕНИЯ ЦЕНЫ
-// ============================================================
 function updatePrice(productCard) {
   const productId = parseInt(productCard.dataset.id);
   const product = products.find(p => p.id === productId);
   if (!product) return;
-  
   const selectedColor = productCard.querySelector('.color-btn.active')?.dataset.color;
   const selectedStorage = productCard.querySelector('.storage-btn.active')?.dataset.storage;
-  
   const variant = product.variants.find(v => 
     v.color === selectedColor && v.storage === selectedStorage
   );
-  
   if (variant) {
-    const priceElement = document.getElementById(`price-${productId}`);
+    const priceElement = productCard.querySelector('.product-price');
     if (priceElement) {
       priceElement.innerHTML = `
         ${variant.price.toLocaleString()} ₽
@@ -1004,136 +1142,19 @@ function updatePrice(productCard) {
 }
 
 // ============================================================
-// МОДАЛЬНОЕ ОКНО
+// КОРЗИНА И ОСТАЛЬНЫЕ ФУНКЦИИ
 // ============================================================
-function openProductModal(productId) {
-  const product = products.find(p => p.id === productId);
-  if (!product) return;
-  
-  currentModalProduct = product;
-  currentModalImageIndex = 0;
-  
-  document.getElementById('productModal').classList.add('active');
-  document.body.style.overflow = 'hidden';
-  renderModal();
-}
-
-function closeProductModal() {
-  document.getElementById('productModal').classList.remove('active');
-  document.body.style.overflow = '';
-  currentModalProduct = null;
-}
-
-function renderModal() {
-  if (!currentModalProduct) return;
-  const p = currentModalProduct;
-  const images = [...new Map(p.variants.map(v => [v.image, v])).keys()];
-  const total = images.length;
-  const img = images[currentModalImageIndex] || p.icon || '📱';
-  
-  const defaultVariant = p.variants[0];
-  
-  const layout = document.getElementById('modalLayout');
-  layout.innerHTML = `
-    <div class="modal-gallery">
-      <img src="${img}" alt="${p.name}" class="main-img" id="modalMainImg">
-      <div class="gallery-nav">
-        <button onclick="changeModalImage(-1)" ${currentModalImageIndex === 0 ? 'disabled' : ''}>◀ Назад</button>
-        <span class="counter">${currentModalImageIndex + 1} / ${total}</span>
-        <button onclick="changeModalImage(1)" ${currentModalImageIndex === total - 1 ? 'disabled' : ''}>Вперед ▶</button>
-      </div>
-    </div>
-    <div class="modal-info">
-      ${p.badge ? `<div class="modal-badge">${p.badge}</div>` : ''}
-      <h2>${p.name}</h2>
-      <div>
-        <span class="modal-price">${defaultVariant.price.toLocaleString()} ₽</span>
-      </div>
-      <div class="modal-specs">
-        <h4>📋 Характеристики</h4>
-        <ul>
-          ${p.specs.map(s => `<li>${s}</li>`).join('')}
-        </ul>
-      </div>
-      <button class="modal-add-to-cart" onclick="addToCartFromModal(${p.id})">🛒 Добавить в корзину</button>
-    </div>
-  `;
-}
-
-function changeModalImage(direction) {
-  if (!currentModalProduct) return;
-  const images = [...new Map(currentModalProduct.variants.map(v => [v.image, v])).keys()];
-  const total = images.length;
-  let newIndex = currentModalImageIndex + direction;
-  if (newIndex < 0) newIndex = 0;
-  if (newIndex >= total) newIndex = total - 1;
-  if (newIndex !== currentModalImageIndex) {
-    currentModalImageIndex = newIndex;
-    renderModal();
-  }
-}
-
-function addToCartFromModal(productId) {
-  const product = products.find(p => p.id === productId);
-  if (product) {
-    const defaultVariant = product.variants[0];
-    const cartItem = {
-      ...product,
-      qty: 1,
-      selectedColor: defaultVariant.color,
-      selectedStorage: defaultVariant.storage,
-      price: defaultVariant.price
-    };
-    cart.push(cartItem);
-    updateCartUI();
-    showNotification(`✅ ${product.name} добавлен в корзину!`);
-  }
-}
-
-document.getElementById('closeModal').addEventListener('click', closeProductModal);
-document.getElementById('productModal').addEventListener('click', function(e) {
-  if (e.target === this) closeProductModal();
-});
-document.addEventListener('keydown', function(e) {
-  if (e.key === 'Escape') closeProductModal();
-  if (e.key === 'ArrowLeft' && currentModalProduct) changeModalImage(-1);
-  if (e.key === 'ArrowRight' && currentModalProduct) changeModalImage(1);
-});
-
-// ============================================================
-// КОРЗИНА
-// ============================================================
-function addToCart(id) {
-  const product = products.find(p => p.id === id);
-  if (!product) return;
-  const existing = cart.find(item => item.id === id);
-  if (existing) {
-    existing.qty += 1;
-  } else {
-    const defaultVariant = product.variants[0];
-    cart.push({ 
-      ...product, 
-      qty: 1,
-      selectedColor: defaultVariant.color,
-      selectedStorage: defaultVariant.storage,
-      price: defaultVariant.price
-    });
-  }
-  updateCartUI();
-  showNotification(`✅ ${product.name} добавлен в корзину!`);
-}
-
-function removeFromCart(id) {
-  cart = cart.filter(item => item.id !== id);
-  updateCartUI();
-}
-
 function updateCartUI() {
   const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
   const totalPrice = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   document.getElementById('cartCount').textContent = totalItems;
   document.getElementById('cartTotal').textContent = totalPrice.toLocaleString();
   document.getElementById('cartTotalPopup').textContent = totalPrice.toLocaleString();
+
+  const btn = document.getElementById('addToCartBtn');
+  if (btn) {
+    btn.textContent = `🛒 В корзину (${totalItems}) · ${totalPrice.toLocaleString()} ₽`;
+  }
 
   const container = document.getElementById('cartItems');
   if (cart.length === 0) {
@@ -1151,6 +1172,11 @@ function updateCartUI() {
       </span>
     </div>
   `).join('');
+}
+
+function removeFromCart(id) {
+  cart = cart.filter(item => item.id !== id);
+  updateCartUI();
 }
 
 function showNotification(message) {
@@ -1173,17 +1199,9 @@ function showNotification(message) {
 }
 
 const styleEl = document.createElement('style');
-styleEl.textContent = `
-  @keyframes slideIn {
-    from { transform: translateX(100%); opacity: 0; }
-    to { transform: translateX(0); opacity: 1; }
-  }
-`;
+styleEl.textContent = `@keyframes slideIn { from { transform: translateX(100%); opacity: 0; } to { transform: translateX(0); opacity: 1; } }`;
 document.head.appendChild(styleEl);
 
-// ============================================================
-// КОРЗИНА (открытие/закрытие)
-// ============================================================
 document.getElementById('cartToggle').addEventListener('click', () => {
   document.getElementById('cartOverlay').classList.toggle('active');
 });
@@ -1194,65 +1212,38 @@ document.getElementById('cartOverlay').addEventListener('click', function(e) {
   if (e.target === this) this.classList.remove('active');
 });
 
-// ============================================================
-// ОФОРМЛЕНИЕ ЗАКАЗА (ОТПРАВКА В TELEGRAM)
-// ============================================================
+// Оформление заказа
 document.getElementById('checkoutBtn').addEventListener('click', async function() {
   if (cart.length === 0) {
     showNotification('⚠️ Корзина пуста!');
     return;
   }
-  
   const name = document.getElementById('customerName')?.value || 'Не указан';
   const phone = document.getElementById('customerPhone')?.value || 'Не указан';
   const telegram = document.getElementById('customerTelegram')?.value || 'Не указан';
-  
   if (name === 'Не указан' || phone === 'Не указан' || telegram === 'Не указан') {
     showNotification('⚠️ Заполните все поля!');
     return;
   }
-  
   const total = cart.reduce((sum, item) => sum + item.price * item.qty, 0);
   const itemsList = cart.map(item => 
     `  • ${item.icon} ${item.name} (${item.selectedColor}, ${item.selectedStorage}) × ${item.qty} = ${(item.price * item.qty).toLocaleString()} ₽`
   ).join('\n');
-  
   const statusEl = document.getElementById('paymentStatus');
   this.disabled = true;
   this.textContent = '⏳ Отправка...';
   statusEl.className = 'payment-status loading';
   statusEl.textContent = '⏳ Отправка заказа...';
-  
   try {
-    // ⚠️ ЗАМЕНИТЕ НА ВАШ ТОКЕН И ID ⚠️
     const BOT_TOKEN = 'ВАШ_ТОКЕН_БОТА';
     const CHAT_ID = 'ВАШ_ID_В_TELEGRAM';
-    
-    const message = `
-🛒 **Новый заказ!**
-
-👤 **Имя:** ${name}
-📞 **Телефон:** ${phone}
-✈️ **Telegram:** ${telegram}
-
-📦 **Товары:**
-${itemsList}
-
-💰 **Итого:** ${total.toLocaleString()} ₽
-    `;
-    
+    const message = `🛒 **Новый заказ!**\n👤 **Имя:** ${name}\n📞 **Телефон:** ${phone}\n✈️ **Telegram:** ${telegram}\n📦 **Товары:**\n${itemsList}\n💰 **Итого:** ${total.toLocaleString()} ₽`;
     const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
-        chat_id: CHAT_ID,
-        text: message,
-        parse_mode: 'Markdown'
-      })
+      body: JSON.stringify({ chat_id: CHAT_ID, text: message, parse_mode: 'Markdown' })
     });
-    
     const data = await response.json();
-    
     if (data.ok) {
       statusEl.className = 'payment-status success';
       statusEl.innerHTML = '✅ Заказ успешно отправлен! Менеджер свяжется с вами.';
@@ -1270,19 +1261,14 @@ ${itemsList}
   } catch (error) {
     console.error('Ошибка:', error);
     statusEl.className = 'payment-status error';
-    statusEl.innerHTML = `
-      ❌ Не удалось отправить заказ<br>
-      Пожалуйста, свяжитесь с менеджером: @BiFrOl123
-    `;
+    statusEl.innerHTML = '❌ Не удалось отправить заказ<br>Пожалуйста, свяжитесь с менеджером: @BiFrOl123';
   } finally {
     this.disabled = false;
     this.textContent = 'Оформить заказ';
   }
 });
 
-// ============================================================
-// ФИЛЬТРЫ
-// ============================================================
+// Фильтры
 function updateCounts() {
   const categories = ['Смартфоны', 'Ноутбуки', 'Планшеты', 'Наушники'];
   document.getElementById('countAll').textContent = products.length;
@@ -1307,23 +1293,12 @@ document.querySelectorAll('.filter-btn').forEach(btn => {
   });
 });
 
-document.querySelectorAll('.header-nav a').forEach(link => {
-  link.addEventListener('click', function(e) {
-    e.preventDefault();
-    const targetEl = document.querySelector(this.getAttribute('href'));
-    if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  });
-});
-
-// ============================================================
 // ЗАПУСК
-// ============================================================
 updateCounts();
 renderCatalog('all');
 updateCartUI();
-
-console.log('✅ IDshop с выбором цвета и памяти загружен!');
-console.log('📩 Менеджер: @BiFrOl123');
+console.log('✅ IDshop загружен!');
+console.log('📦 Доступно товаров:', products.length);
 </script>
 
 </body>
